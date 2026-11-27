@@ -10,13 +10,14 @@ const port = process.env.PORT || 8080
 
 app.use(cors( { origin: process.env.CLIENT_URL || "*"}))
 
-// reading req data
-app.use(express.urlencoded({extended:true}))
-app.use(express.json())
-
 app.get("/",(req,res) =>{
     res.send("Backend is running successfully")
 })
+
+
+// reading req data
+app.use(express.urlencoded({extended:true}))
+app.use(express.json())
 
 //set up routes
 app.use("/api/v1", router)
